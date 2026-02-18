@@ -6,6 +6,7 @@ use App\Models\Donor;
 use App\Models\Matching;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class DonorController extends Controller
 {
@@ -29,17 +30,32 @@ class DonorController extends Controller
             'longitude' => 'nullable|numeric',
             'emergency_contact' => 'nullable|string|max:20',
             'medical_conditions' => 'nullable|string',
+            'verification_document' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:10240', // 10MB max
         ]);
 
         $user = Auth::user();
-        
+        $data = $request->only([
+            'blood_type', 'phone', 'address', 'date_of_birth', 
+            'gender', 'latitude', 'longitude', 'emergency_contact', 
+            'medical_conditions'
+        ]);
+
+        // Handle file upload
+        if ($request->hasFile('verification_document')) {
+            $file = $request->file('verification_document');
+            // Store file in the storage/app/private/verification_documents directory
+            $path = $file->storeAs(
+                'verification_documents',
+                $user->id . '_' . time() . '.' . $file->getClientOriginalExtension(),
+                'private'
+            );
+            $data['verification_document_path'] = $path;
+            $data['is_verified'] = false; // Mark as unverified when new document is uploaded
+        }
+
         $donor = $user->donor()->updateOrCreate(
             ['user_id' => $user->id],
-            $request->only([
-                'blood_type', 'phone', 'address', 'date_of_birth', 
-                'gender', 'latitude', 'longitude', 'emergency_contact', 
-                'medical_conditions'
-            ])
+            $data
         );
 
         return redirect()->route('donor.profile')->with('success', 'Profile updated successfully!');

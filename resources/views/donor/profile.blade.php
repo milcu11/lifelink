@@ -22,7 +22,7 @@
 
             <!-- Form Card -->
             <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                <form action="{{ route('donor.profile.update') }}" method="POST" data-testid="profile-form" class="space-y-6 p-8">
+                <form action="{{ route('donor.profile.update') }}" method="POST" data-testid="profile-form" class="space-y-6 p-8" enctype="multipart/form-data">
                     @csrf
 
                     @if ($errors->any())
@@ -167,6 +167,61 @@
                         </div>
                     </div>
 
+                    <!-- Blood Type Verification Section -->
+                    <div class="pb-6 border-b">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Blood Type Verification</h3>
+                        <p class="text-gray-600 text-sm mb-4">Upload a blood test report or medical document to verify your blood type information</p>
+                        
+                        @if ($donor?->verification_document_path)
+                            <div class="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-md">
+                                <div class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-blue-600 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/></svg>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-blue-900">Verification Document Uploaded</p>
+                                        @if ($donor->is_verified)
+                                            <p class="text-sm text-blue-700 mt-1">
+                                                <span class="inline-flex items-center gap-1">
+                                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                                                    Verified on {{ $donor->verified_at?->format('M d, Y') }}
+                                                </span>
+                                            </p>
+                                        @else
+                                            <p class="text-sm text-blue-700 mt-1">
+                                                <span class="inline-flex items-center gap-1">
+                                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                                                    Pending verification by admin
+                                                </span>
+                                            </p>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
+
+                        <div>
+                            <label for="verification_document" class="block text-sm font-medium text-gray-700 mb-2">Upload Verification Document *</label>
+                            <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md hover:border-red-400 transition" data-testid="document-upload-area">
+                                <div class="space-y-1 text-center">
+                                    <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-12l-3.172-3.172a4 4 0 00-5.656 0L28 20M9 20l3.172-3.172a4 4 0 015.656 0L28 20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <div class="flex text-sm text-gray-600">
+                                        <label for="verification_document" class="relative cursor-pointer bg-white rounded-md font-medium text-red-600 hover:text-red-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-red-500">
+                                            <span>Click to upload</span>
+                                            <input id="verification_document" name="verification_document" type="file" class="sr-only" accept="image/*,.pdf" data-testid="verification-document-input">
+                                        </label>
+                                        <p class="pl-1">or drag and drop</p>
+                                    </div>
+                                    <p class="text-xs text-gray-500">PDF, JPG, PNG up to 10MB</p>
+                                </div>
+                            </div>
+                            <div id="fileName" class="mt-2 text-sm text-gray-600"></div>
+                            @error('verification_document')
+                                <span class="text-red-600 text-sm mt-1 block">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    </div>
+
                     <!-- Form Actions -->
                     <div class="flex gap-4 pt-4">
                         <button type="submit" class="flex-1 px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500" data-testid="save-profile-btn">
@@ -200,6 +255,60 @@
             });
         } else {
             alert('Geolocation is not supported by your browser.');
+        }
+    }
+
+    // Handle file input
+    document.getElementById('verification_document').addEventListener('change', function(e) {
+        const fileName = e.target.files[0]?.name || '';
+        const fileNameDiv = document.getElementById('fileName');
+        if (fileName) {
+            fileNameDiv.textContent = '✓ Selected: ' + fileName;
+            fileNameDiv.classList.add('text-green-600', 'font-medium');
+        } else {
+            fileNameDiv.textContent = '';
+            fileNameDiv.classList.remove('text-green-600', 'font-medium');
+        }
+    });
+
+    // Drag and drop functionality
+    const uploadArea = document.querySelector('[data-testid="document-upload-area"]');
+    if (uploadArea) {
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            uploadArea.classList.add('border-red-400', 'bg-red-50');
+        }
+
+        function unhighlight(e) {
+            uploadArea.classList.remove('border-red-400', 'bg-red-50');
+        }
+
+        uploadArea.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            document.getElementById('verification_document').files = files;
+            
+            // Trigger change event
+            const event = new Event('change', { bubbles: true });
+            document.getElementById('verification_document').dispatchEvent(event);
         }
     }
     </script>

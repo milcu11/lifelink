@@ -1,80 +1,102 @@
 @extends('layout.app')
 
-@section('title', 'Geolocation Map')
+@section('title', 'Geolocation Map - LifeLink')
 
 @section('content')
-<div class="map-page-container">
-    <div class="page-header">
-        <h1 class="page-title">Geolocation Map</h1>
-        <p class="page-subtitle">Real-time donor and request locations</p>
-    </div>
-
-    <div class="map-controls">
-        <div class="map-legend">
-            <div class="legend-item">
-                <span class="legend-marker donor-marker"></span>
-                <span>Available Donors ({{ $donors->count() }})</span>
-            </div>
-            <div class="legend-item">
-                <span class="legend-marker request-marker"></span>
-                <span>Pending Requests ({{ $requests->count() }})</span>
-            </div>
+<div class="bg-gray-50 min-h-screen py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Geolocation Map</h1>
+            <p class="text-gray-600 mt-1">Real-time donor and request locations</p>
         </div>
-    </div>
 
-    <div class="map-container" data-testid="map-container">
-        <div id="map" style="height: 600px; width: 100%; border-radius: 12px;"></div>
-    </div>
-
-    <div class="map-data-grid">
-        <!-- Donors List -->
-        <div class="map-data-card">
-            <h3 class="card-title"><i class="fas fa-users"></i> Available Donors</h3>
-            <div class="map-list">
-                @forelse($donors as $donor)
-                    <div class="map-list-item" data-testid="donor-marker-{{ $donor->id }}">
-                        <div class="blood-badge blood-{{ str_replace(['+', '-'], ['pos', 'neg'], $donor->blood_type) }}">
-                            {{ $donor->blood_type }}
-                        </div>
-                        <div class="map-item-info">
-                            <h4>{{ $donor->user->name }}</h4>
-                            <p><i class="fas fa-map-marker-alt"></i> {{ Str::limit($donor->address, 40) }}</p>
-                            <p><i class="fas fa-phone"></i> {{ $donor->phone }}</p>
-                        </div>
+        <!-- Map Legend -->
+        <div class="bg-white rounded-lg shadow p-4 mb-6">
+            <div class="flex flex-wrap gap-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-red-600 border-4 border-white shadow flex items-center justify-center">
+                        <i class="fas fa-user text-white text-sm"></i>
                     </div>
-                @empty
-                    <div class="empty-state-sm">
-                        <p>No available donors</p>
+                    <span class="text-gray-700 font-medium">Available Donors ({{ $donors->count() }})</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-orange-600 border-4 border-white shadow flex items-center justify-center">
+                        <i class="fas fa-hospital text-white text-sm"></i>
                     </div>
-                @endforelse
+                    <span class="text-gray-700 font-medium">Pending Requests ({{ $requests->count() }})</span>
+                </div>
             </div>
         </div>
 
-        <!-- Requests List -->
-        <div class="map-data-card">
-            <h3 class="card-title"><i class="fas fa-hand-holding-medical"></i> Pending Requests</h3>
-            <div class="map-list">
-                @forelse($requests as $request)
-                    <div class="map-list-item" data-testid="request-marker-{{ $request->id }}">
-                        <div>
-                            <span class="blood-badge blood-{{ str_replace(['+', '-'], ['pos', 'neg'], $request->blood_type) }}">
-                                {{ $request->blood_type }}
-                            </span>
-                            <span class="urgency-badge urgency-{{ $request->urgency_level }}">
-                                {{ ucfirst($request->urgency_level) }}
-                            </span>
+        <!-- Map Container -->
+        <div class="bg-white rounded-lg shadow overflow-hidden mb-6" data-testid="map-container">
+            <div id="map" style="height: 500px; width: 100%;"></div>
+        </div>
+
+        <!-- Data Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Donors List -->
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                    <h3 class="text-lg font-bold text-gray-900"><i class="fas fa-users text-red-600 mr-2"></i>Available Donors</h3>
+                </div>
+                <div class="divide-y divide-gray-200 max-h-96 overflow-y-auto">
+                    @forelse($donors as $donor)
+                        <div class="p-4 hover:bg-gray-50" data-testid="donor-marker-{{ $donor->id }}">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="inline-block bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-bold">
+                                            {{ $donor->blood_type }}
+                                        </span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-900">{{ $donor->user->name }}</h4>
+                                    <p class="text-sm text-gray-600 mt-1"><i class="fas fa-map-marker-alt mr-1 text-red-600"></i> {{ Str::limit($donor->address, 40) }}</p>
+                                    <p class="text-sm text-gray-600"><i class="fas fa-phone mr-1 text-red-600"></i> {{ $donor->phone }}</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="map-item-info">
-                            <h4>{{ $request->hospital->name }}</h4>
-                            <p><i class="fas fa-droplet"></i> {{ $request->quantity }} units needed</p>
-                            <p><i class="fas fa-map-marker-alt"></i> {{ Str::limit($request->location, 40) }}</p>
+                    @empty
+                        <div class="p-8 text-center text-gray-500">
+                            <i class="fas fa-users block text-4xl text-gray-300 mb-2"></i>
+                            <p class="font-medium">No available donors</p>
                         </div>
-                    </div>
-                @empty
-                    <div class="empty-state-sm">
-                        <p>No pending requests</p>
-                    </div>
-                @endforelse
+                    @endforelse
+                </div>
+            </div>
+
+            <!-- Requests List -->
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                    <h3 class="text-lg font-bold text-gray-900"><i class="fas fa-hand-holding-medical text-orange-600 mr-2"></i>Pending Requests</h3>
+                </div>
+                <div class="divide-y divide-gray-200 max-h-96 overflow-y-auto">
+                    @forelse($requests as $request)
+                        <div class="p-4 hover:bg-gray-50" data-testid="request-marker-{{ $request->id }}">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="inline-block bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-bold">
+                                            {{ $request->blood_type }}
+                                        </span>
+                                        <span class="inline-block rounded-full text-sm font-medium {{ $request->urgency_level == 'critical' ? 'bg-red-100 text-red-800' : ($request->urgency_level == 'high' ? 'bg-orange-100 text-orange-800' : 'bg-yellow-100 text-yellow-800') }} px-3 py-1">
+                                            {{ ucfirst($request->urgency_level) }}
+                                        </span>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-900">{{ $request->hospital->name }}</h4>
+                                    <p class="text-sm text-gray-600 mt-1"><i class="fas fa-droplet mr-1 text-orange-600"></i> {{ $request->quantity }} units needed</p>
+                                    <p class="text-sm text-gray-600"><i class="fas fa-map-marker-alt mr-1 text-orange-600"></i> {{ Str::limit($request->location, 40) }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="p-8 text-center text-gray-500">
+                            <i class="fas fa-hand-holding-medical block text-4xl text-gray-300 mb-2"></i>
+                            <p class="font-medium">No pending requests</p>
+                        </div>
+                    @endforelse
+                </div>
             </div>
         </div>
     </div>

@@ -1,148 +1,152 @@
 @extends('layout.app')
 
-@section('title', 'Generate Reports')
+@section('title', 'Generate Reports - LifeLink')
 
 @section('content')
-<div class="reports-container">
-    <div class="page-header">
-        <h1 class="page-title">Generate Reports</h1>
-        <p class="page-subtitle">Download system reports and analytics</p>
-    </div>
-
-    <div class="reports-grid">
-        <!-- Donor Report -->
-        <div class="report-card" data-testid="donor-report-card">
-            <div class="report-icon" style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);">
-                <i class="fas fa-users"></i>
-            </div>
-            <div class="report-content">
-                <h3 class="report-title">Donor Report</h3>
-                <p class="report-description">Comprehensive report of all registered donors, their availability, and donation history.</p>
-                <ul class="report-features">
-                    <li><i class="fas fa-check"></i> Total donors count</li>
-                    <li><i class="fas fa-check"></i> Blood type distribution</li>
-                    <li><i class="fas fa-check"></i> Availability status</li>
-                    <li><i class="fas fa-check"></i> Donation frequency</li>
-                </ul>
-            </div>
-            <form action="{{ route('admin.reports.generate') }}" method="GET">
-                <input type="hidden" name="type" value="donors">
-                <button type="submit" class="btn btn-primary btn-block" data-testid="generate-donor-report">
-                    <i class="fas fa-download"></i> Generate Report
-                </button>
-            </form>
+<div class="bg-gray-50 min-h-screen py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Generate Reports</h1>
+            <p class="text-gray-600 mt-1">Download system reports and analytics</p>
         </div>
 
-        <!-- Blood Request Report -->
-        <div class="report-card" data-testid="request-report-card">
-            <div class="report-icon" style="background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);">
-                <i class="fas fa-hand-holding-medical"></i>
+        <!-- Reports Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Donor Report -->
+            <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition" data-testid="donor-report-card">
+                <div class="h-24 bg-linear-to-r from-red-600 to-red-800 flex items-center justify-center">
+                    <i class="fas fa-users text-white text-5xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Donor Report</h3>
+                    <p class="text-gray-600 text-sm mb-4">Comprehensive report of all registered donors, their availability, and donation history.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Total donors count</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Blood type distribution</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Availability status</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Donation frequency</li>
+                    </ul>
+                    <form action="{{ route('admin.reports.generate') }}" method="GET">
+                        <input type="hidden" name="type" value="donors">
+                        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded transition" data-testid="generate-donor-report">
+                            <i class="fas fa-download mr-2"></i> Generate Report
+                        </button>
+                    </form>
+                </div>
             </div>
-            <div class="report-content">
-                <h3 class="report-title">Blood Request Report</h3>
-                <p class="report-description">Detailed report of all blood requests, status, and fulfillment rates.</p>
-                <ul class="report-features">
-                    <li><i class="fas fa-check"></i> Total requests</li>
-                    <li><i class="fas fa-check"></i> Status breakdown</li>
-                    <li><i class="fas fa-check"></i> Urgency levels</li>
-                    <li><i class="fas fa-check"></i> Hospital-wise data</li>
-                </ul>
-            </div>
-            <form action="{{ route('admin.reports.generate') }}" method="GET">
-                <input type="hidden" name="type" value="requests">
-                <button type="submit" class="btn btn-primary btn-block" data-testid="generate-request-report">
-                    <i class="fas fa-download"></i> Generate Report
-                </button>
-            </form>
-        </div>
 
-        <!-- Donation Report -->
-        <div class="report-card" data-testid="donation-report-card">
-            <div class="report-icon" style="background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);">
-                <i class="fas fa-heart"></i>
+            <!-- Blood Request Report -->
+            <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition" data-testid="request-report-card">
+                <div class="h-24 bg-linear-to-r from-orange-600 to-orange-800 flex items-center justify-center">
+                    <i class="fas fa-hand-holding-medical text-white text-5xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Blood Request Report</h3>
+                    <p class="text-gray-600 text-sm mb-4">Detailed report of all blood requests, status, and fulfillment rates.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Total requests</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Status breakdown</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Urgency levels</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Hospital-wise data</li>
+                    </ul>
+                    <form action="{{ route('admin.reports.generate') }}" method="GET">
+                        <input type="hidden" name="type" value="requests">
+                        <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 px-4 rounded transition" data-testid="generate-request-report">
+                            <i class="fas fa-download mr-2"></i> Generate Report
+                        </button>
+                    </form>
+                </div>
             </div>
-            <div class="report-content">
-                <h3 class="report-title">Donation Report</h3>
-                <p class="report-description">Complete report of all completed and pending donations with timeline data.</p>
-                <ul class="report-features">
-                    <li><i class="fas fa-check"></i> Total donations</li>
-                    <li><i class="fas fa-check"></i> Completion rates</li>
-                    <li><i class="fas fa-check"></i> Monthly trends</li>
-                    <li><i class="fas fa-check"></i> Donor participation</li>
-                </ul>
-            </div>
-            <form action="{{ route('admin.reports.generate') }}" method="GET">
-                <input type="hidden" name="type" value="donations">
-                <button type="submit" class="btn btn-primary btn-block" data-testid="generate-donation-report">
-                    <i class="fas fa-download"></i> Generate Report
-                </button>
-            </form>
-        </div>
 
-        <!-- Matching Report -->
-        <div class="report-card" data-testid="matching-report-card">
-            <div class="report-icon" style="background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);">
-                <i class="fas fa-link"></i>
+            <!-- Donation Report -->
+            <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition" data-testid="donation-report-card">
+                <div class="h-24 bg-linear-to-r from-green-600 to-green-800 flex items-center justify-center">
+                    <i class="fas fa-heart text-white text-5xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Donation Report</h3>
+                    <p class="text-gray-600 text-sm mb-4">Complete report of all completed and pending donations with timeline data.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Total donations</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Completion rates</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Monthly trends</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Donor participation</li>
+                    </ul>
+                    <form action="{{ route('admin.reports.generate') }}" method="GET">
+                        <input type="hidden" name="type" value="donations">
+                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded transition" data-testid="generate-donation-report">
+                            <i class="fas fa-download mr-2"></i> Generate Report
+                        </button>
+                    </form>
+                </div>
             </div>
-            <div class="report-content">
-                <h3 class="report-title">Matching Report</h3>
-                <p class="report-description">Analysis of donor-recipient matching efficiency and response times.</p>
-                <ul class="report-features">
-                    <li><i class="fas fa-check"></i> Match success rate</li>
-                    <li><i class="fas fa-check"></i> Response times</li>
-                    <li><i class="fas fa-check"></i> Distance analysis</li>
-                    <li><i class="fas fa-check"></i> Acceptance rates</li>
-                </ul>
-            </div>
-            <form action="{{ route('admin.reports.generate') }}" method="GET">
-                <input type="hidden" name="type" value="matching">
-                <button type="submit" class="btn btn-primary btn-block" data-testid="generate-matching-report">
-                    <i class="fas fa-download"></i> Generate Report
-                </button>
-            </form>
-        </div>
 
-        <!-- System Usage Report -->
-        <div class="report-card" data-testid="usage-report-card">
-            <div class="report-icon" style="background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);">
-                <i class="fas fa-chart-line"></i>
+            <!-- Matching Report -->
+            <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition" data-testid="matching-report-card">
+                <div class="h-24 bg-linear-to-r from-indigo-600 to-indigo-800 flex items-center justify-center">
+                    <i class="fas fa-link text-white text-5xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Matching Report</h3>
+                    <p class="text-gray-600 text-sm mb-4">Analysis of donor-recipient matching efficiency and response times.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Match success rate</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Response times</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Distance analysis</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Acceptance rates</li>
+                    </ul>
+                    <form action="{{ route('admin.reports.generate') }}" method="GET">
+                        <input type="hidden" name="type" value="matching">
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded transition" data-testid="generate-matching-report">
+                            <i class="fas fa-download mr-2"></i> Generate Report
+                        </button>
+                    </form>
+                </div>
             </div>
-            <div class="report-content">
-                <h3 class="report-title">System Usage Report</h3>
-                <p class="report-description">Overall system performance, user activity, and operational metrics.</p>
-                <ul class="report-features">
-                    <li><i class="fas fa-check"></i> User registrations</li>
-                    <li><i class="fas fa-check"></i> Active users</li>
-                    <li><i class="fas fa-check"></i> System alerts</li>
-                    <li><i class="fas fa-check"></i> Performance metrics</li>
-                </ul>
-            </div>
-            <form action="{{ route('admin.reports.generate') }}" method="GET">
-                <input type="hidden" name="type" value="usage">
-                <button type="submit" class="btn btn-primary btn-block" data-testid="generate-usage-report">
-                    <i class="fas fa-download"></i> Generate Report
-                </button>
-            </form>
-        </div>
 
-        <!-- Custom Report -->
-        <div class="report-card" data-testid="custom-report-card">
-            <div class="report-icon" style="background: linear-gradient(135deg, #be123c 0%, #881337 100%);">
-                <i class="fas fa-sliders-h"></i>
+            <!-- System Usage Report -->
+            <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition" data-testid="usage-report-card">
+                <div class="h-24 bg-linear-to-r from-cyan-600 to-cyan-800 flex items-center justify-center">
+                    <i class="fas fa-chart-line text-white text-5xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">System Usage Report</h3>
+                    <p class="text-gray-600 text-sm mb-4">Overall system performance, user activity, and operational metrics.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>User registrations</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Active users</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>System alerts</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Performance metrics</li>
+                    </ul>
+                    <form action="{{ route('admin.reports.generate') }}" method="GET">
+                        <input type="hidden" name="type" value="usage">
+                        <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-medium py-2 px-4 rounded transition" data-testid="generate-usage-report">
+                            <i class="fas fa-download mr-2"></i> Generate Report
+                        </button>
+                    </form>
+                </div>
             </div>
-            <div class="report-content">
-                <h3 class="report-title">Custom Report</h3>
-                <p class="report-description">Create custom reports with specific date ranges and data filters.</p>
-                <ul class="report-features">
-                    <li><i class="fas fa-check"></i> Custom date range</li>
-                    <li><i class="fas fa-check"></i> Filtered data</li>
-                    <li><i class="fas fa-check"></i> Multiple metrics</li>
-                    <li><i class="fas fa-check"></i> Export options</li>
-                </ul>
+
+            <!-- Custom Report -->
+            <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition" data-testid="custom-report-card">
+                <div class="h-24 bg-linear-to-r from-pink-600 to-pink-800 flex items-center justify-center">
+                    <i class="fas fa-sliders-h text-white text-5xl"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Custom Report</h3>
+                    <p class="text-gray-600 text-sm mb-4">Create custom reports with specific date ranges and data filters.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Custom date range</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Filtered data</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Multiple metrics</li>
+                        <li class="text-sm text-gray-700"><i class="fas fa-check text-green-600 mr-2"></i>Export options</li>
+                    </ul>
+                    <button type="button" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-medium py-2 px-4 rounded transition" onclick="openCustomReportModal()" data-testid="open-custom-report">
+                        <i class="fas fa-cog mr-2"></i> Configure Report
+                    </button>
+                </div>
             </div>
-            <button type="button" class="btn btn-primary btn-block" onclick="openCustomReportModal()" data-testid="open-custom-report">
-                <i class="fas fa-cog"></i> Configure Report
-            </button>
         </div>
     </div>
 </div>

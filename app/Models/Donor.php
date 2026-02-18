@@ -24,6 +24,9 @@ class Donor extends Model
         'gender',
         'emergency_contact',
         'medical_conditions',
+        'verification_document_path',
+        'is_verified',
+        'verified_at',
     ];
 
     protected $casts = [
@@ -32,6 +35,8 @@ class Donor extends Model
         'date_of_birth' => 'date',
         'latitude' => 'decimal:8',
         'longitude' => 'decimal:8',
+        'is_verified' => 'boolean',
+        'verified_at' => 'datetime',
     ];
 
     public function user(): BelongsTo

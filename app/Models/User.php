@@ -43,7 +43,7 @@ class User extends Authenticatable
 
     public function notifications(): HasMany
     {
-        return $this->hasMany(Notifications::class);
+        return $this->hasMany(Notification::class);
     }
 
     public function isAdmin(): bool

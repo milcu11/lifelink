@@ -1,89 +1,94 @@
 @extends('layout.app')
 
-@section('title', 'Manage Donors')
+@section('title', 'Manage Donors - LifeLink')
 
 @section('content')
-<div class="admin-page-container">
-    <div class="page-header">
-        <h1 class="page-title">Manage Donors</h1>
-        <p class="page-subtitle">View and manage all registered blood donors</p>
-    </div>
-
-    <div class="data-table-card">
-        <div class="table-responsive">
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Blood Type</th>
-                        <th>Phone</th>
-                        <th>Location</th>
-                        <th>Status</th>
-                        <th>Can Donate</th>
-                        <th>Last Donation</th>
-                        <th>Registered</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($donors as $donor)
-                        <tr data-testid="donor-{{ $donor->id }}">
-                            <td>#{{ $donor->id }}</td>
-                            <td>
-                                <div class="user-cell">
-                                    <i class="fas fa-user-circle"></i>
-                                    <div>
-                                        <strong>{{ $donor->user->name }}</strong>
-                                        <small>{{ $donor->user->email }}</small>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="blood-badge blood-{{ str_replace(['+', '-'], ['pos', 'neg'], $donor->blood_type) }}">
-                                    {{ $donor->blood_type }}
-                                </span>
-                            </td>
-                            <td>{{ $donor->phone }}</td>
-                            <td>
-                                <div class="location-cell">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                    {{ Str::limit($donor->address, 30) }}
-                                </div>
-                            </td>
-                            <td>
-                                <span class="availability-badge {{ $donor->is_available ? 'available' : 'unavailable' }}">
-                                    {{ $donor->is_available ? 'Available' : 'Unavailable' }}
-                                </span>
-                            </td>
-                            <td>
-                                @if($donor->canDonate())
-                                    <span class="can-donate-badge yes"><i class="fas fa-check-circle"></i> Yes</span>
-                                @else
-                                    <span class="can-donate-badge no"><i class="fas fa-times-circle"></i> No</span>
-                                @endif
-                            </td>
-                            <td>{{ $donor->last_donation_date?->format('M d, Y') ?? 'Never' }}</td>
-                            <td>{{ $donor->created_at->format('M d, Y') }}</td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="9" class="empty-table-cell">
-                                <div class="empty-state">
-                                    <i class="fas fa-users"></i>
-                                    <p>No donors found</p>
-                                </div>
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+<div class="bg-gray-50 min-h-screen py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Manage Donors</h1>
+            <p class="text-gray-600 mt-1">View and manage all registered blood donors</p>
         </div>
 
-        @if($donors->hasPages())
-            <div class="pagination">
-                {{ $donors->links() }}
+        <!-- Donors Table Card -->
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50 border-b border-gray-200">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">ID</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Name</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Blood Type</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Phone</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Location</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Can Donate</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Last Donation</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Registered</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        @forelse($donors as $donor)
+                            <tr class="hover:bg-gray-50" data-testid="donor-{{ $donor->id }}">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">#{{ $donor->id }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-user-circle text-gray-400 text-xl"></i>
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">{{ $donor->user->name }}</p>
+                                            <p class="text-sm text-gray-500">{{ $donor->user->email }}</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-block bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-bold">
+                                        {{ $donor->blood_type }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $donor->phone }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    <span title="{{ $donor->address }}">{{ Str::limit($donor->address, 30) }}</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-block rounded-full text-sm font-medium {{ $donor->is_available ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' }} px-3 py-1">
+                                        {{ $donor->is_available ? 'Available' : 'Unavailable' }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    @if($donor->canDonate())
+                                        <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+                                            <i class="fas fa-check-circle mr-1"></i> Yes
+                                        </span>
+                                    @else
+                                        <span class="inline-block bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">
+                                            <i class="fas fa-times-circle mr-1"></i> No
+                                        </span>
+                                    @endif
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $donor->last_donation_date?->format('M d, Y') ?? 'Never' }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $donor->created_at->format('M d, Y') }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="9" class="px-6 py-12 text-center">
+                                    <div class="flex flex-col items-center justify-center">
+                                        <i class="fas fa-users text-gray-400 text-4xl mb-3"></i>
+                                        <p class="text-gray-500 font-medium">No donors found</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
-        @endif
+
+            @if($donors->hasPages())
+                <div class="px-6 py-4 border-t border-gray-200">
+                    {{ $donors->links() }}
+                </div>
+            @endif
+        </div>
     </div>
 </div>
 @endsection

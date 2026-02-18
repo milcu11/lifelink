@@ -162,14 +162,17 @@
         </div>
     </div>
 
-    <!-- CTA Section -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="bg-gradient-to-r from-red-50 to-red-100 rounded-2xl p-12 text-center">
-            <h2 class="text-4xl font-bold text-gray-900 mb-4">Ready to Make a Difference?</h2>
-            <p class="text-xl text-gray-600 mb-8">Join our community of life-savers today</p>
-            <a href="{{ route('register') }}" class="inline-block bg-red-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-red-700 transition shadow-lg">Register Now</a>
-        </div>
+<!-- CTA Section -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="bg-linear-to-r from-red-50 to-red-100 rounded-2xl p-12 text-center">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Ready to Make a Difference?</h2>
+        <p class="text-xl text-gray-600 mb-8">Join our community of life-savers today</p>
+        <a href="{{ route('register') }}" class="inline-block bg-red-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-red-700 transition shadow-lg">
+            Register Now
+        </a>
     </div>
+</div>
+
 
     <!-- Footer -->
     <footer class="bg-gray-900 text-white py-8">
